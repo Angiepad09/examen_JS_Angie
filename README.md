@@ -127,7 +127,3 @@ Comunicación entre componentes con **CustomEvent**:
 ---
 
 ## Limitaciones conocidas
-
-- Es una app 100 % frontend: las contraseñas quedan guardadas en localStorage como texto. En un sistema real se validarían en un servidor.
-
----

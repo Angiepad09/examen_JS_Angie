@@ -4,6 +4,7 @@ const VISTAS = {
     login: "vista-login",
     usuarios: "vista-usuarios",
     examenes: "vista-examenes",
+    materia: "vista-materia",
 };
 
 const VISTAS_PRIVADAS = ["usuarios", "examenes"];

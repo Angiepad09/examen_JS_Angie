@@ -5,6 +5,7 @@ const CLAVES = {
   contador: "acme_contador",
   intento: "acme_intento_activo",
   sesion: "acme_sesion",
+  materias: "acme_materia"
 };
 
 function leerLista(clave) {
@@ -68,25 +69,25 @@ async function cargarDatosIniciales() {
     if (!respuesta.ok) {
       throw new Error("HTTP " + respuesta.status);
     }
-    const { usuarios, examenes } = await respuesta.json();
+    const { usuarios, examenes, materias } = await respuesta.json();
 
     const usuariosConId = usuarios.map((usuario) => ({ ...usuario, id: generarId("u") }));
-    const examenesConId = examenes.map((examen) => ({
-      ...examen,
-      id: generarId("ex"),
-      preguntas: examen.preguntas.map((pregunta) => ({
-        ...pregunta,
-        id: generarId("p"),
+    const materiasConId = materias.map((materia) => ({ ...materia, id: generarId("m") }));
+    const examenesConId = examenes.map((examen) => ({ ...examen,id: generarId("ex"),preguntas: examen.preguntas.map((pregunta) => ({
+        ...pregunta, id: generarId("p"),
         respuestas: pregunta.respuestas.map((respuesta) => ({ ...respuesta, id: generarId("r") })),
       })),
     }));
 
     guardarLista(CLAVES.usuarios, usuariosConId);
     guardarLista(CLAVES.examenes, examenesConId);
+    guardarLista(CLAVES.materias, materiasConId);
     
   } catch (error) {
     console.error("No se pudieron cargar los datos iniciales:", error.message);
     guardarLista(CLAVES.usuarios, []);
+    guardarLista(CLAVES.materias, []);
     guardarLista(CLAVES.examenes, []);
+    
   }
 }
